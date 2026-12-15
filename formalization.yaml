@@ -1,0 +1,137 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: v0.4
+project:
+  name: >-
+    Kalai–Meagher Conjecture for Intersecting Families of Polygon Triangulations
+  description: >-
+    Standalone Lean 4.35.0 formalization proving the full Kalai–Meagher conjecture with ear-star
+    uniqueness for intersecting families of triangulations of a convex n-gon across all n >= 4.
+    For every convex n-gon with n >= 4 and every intersecting family F of triangulations (every
+    two distinct triangulations in F share at least one internal diagonal, not necessarily an ear),
+    the two Palomar Comparator-checked headline theorems in Challenge.lean establish:
+    (1) |F| <= catalan (n - 3) (KalaiMeagher.intersecting_card_le), and
+    (2) |F| = catalan (n - 3) if and only if F is the full ear-star consisting of all
+    triangulations containing some fixed ear diagonal (KalaiMeagher.intersecting_card_eq_iff).
+    This extends the prior ear-intersecting base case (PALOMAR-2026-12-06-000008) from ear-shared
+    families to arbitrary diagonal-intersecting families for all n >= 4, and resolves the general
+    conjecture studied by Leader and Tan (arXiv:2610.39116v1) and Olarte, Santos, Spreer, and
+    Stump (arXiv:1710.02518, which proved the bound for n <= 7 and verified it up to n = 9).
+    Every proof uses only the three standard Lean axioms (propext, Classical.choice, Quot.sound),
+    with zero sorry outside Challenge.lean and zero native_decide.
+  authors:
+    - Anonymous contributor
+    - Toru Tanaka
+  responsible_maintainers:
+    - Toru Tanaka
+  license: MIT
+classification:
+  arxiv:
+    - math.CO
+  msc2020:
+    - 05D05
+    - 05A15
+    - 05E45
+sources:
+  - title: >-
+      Unconditional Lean 4 proof of the full Kalai–Meagher conjecture with ear-star uniqueness
+      for all convex n-gons (n >= 4)
+    type: original-proof
+    relationship: other
+    note: >-
+      Original Lean 4.35.0 proof contributed under the MIT license by an anonymous external
+      contributor, building on the ear-intersecting base case PALOMAR-2026-12-06-000008
+      (truth-mines/ear-intersecting-triangulations, authored by Toru Tanaka). Establishes the
+      exact upper bound |F| <= catalan (n - 3) and full ear-star equality characterization for
+      every intersecting family of triangulations of a convex n-gon with n >= 4. Prior-art checks
+      on 2026-12-15 across arXiv, Palomar, GitHub, LeftToSolve, Hexagon, Zenodo, and IsItSolved
+      found no complete formal or published proof of the general Kalai–Meagher conjecture for all
+      n >= 4; global novelty beyond searched indexed sources as of 2026-12-15 is not claimed.
+  - title: "Some results on intersecting families of triangulations"
+    authors:
+      - Imre Leader
+      - Ta Sheng Tan
+    type: paper
+    arxiv: "2610.39116"
+    relationship: background
+    note: >-
+      Formulates the Kalai–Meagher conjecture for intersecting families of polygon triangulations
+      and proves an upper bound T_{n-1} + T_{n-3} in the ear-intersecting case.
+  - title: "The EKR property for flag pure simplicial complexes without boundary"
+    authors:
+      - Jorge Olarte
+      - Francisco Santos
+      - Jonathan Spreer
+      - Christian Stump
+    type: paper
+    arxiv: "1710.02518"
+    relationship: background
+    note: >-
+      Establishes the Kalai–Meagher bound for n <= 7 and verifies it computationally through n = 9.
+related_formalizations:
+  - id: "PALOMAR-2026-12-06-000008"
+    url: "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-06-000008&version=1"
+    relationship: builds-on
+    note: >-
+      Base ear-intersecting theorem (truth-mines/ear-intersecting-triangulations) included as
+      EarIntersectingTriangulations/ and invoked as the base case of the main proof.
+  - id: "tomato414941/truth-mines"
+    url: "https://github.com/tomato414941/truth-mines/commit/cba3d7d2c3c0977907f38836d0916e8755ecc33b"
+    relationship: other
+    note: >-
+      Integrated into tomato414941/truth-mines via PR #493
+      (commit cba3d7d2c3c0977907f38836d0916e8755ecc33b).
+automation:
+  methods:
+    - method: agent
+      tool_setup: >-
+        The anonymous external contributor developed the mathematical proof using Astra 6.2/6.3 and
+        formalized it in Lean 4.35.0 using Sol 6.2. Toru Tanaka independently verified the Lean 4
+        build and axioms and packaged this standalone Palomar repository with AI-assisted tooling.
+      human_role: >-
+        The anonymous external contributor directed proof discovery and formalization and licensed
+        the result under MIT. Toru Tanaka authored the underlying EarIntersectingTriangulations
+        base formalization, audited the submitted code, and supervises maintenance of this package.
+fidelity:
+  divergences: >-
+    In Challenge.lean, all objects are defined directly over Mathlib without auxiliary instances or
+    custom wrappers: `EarIntersectingTriangulations.Chord sides` stores an unordered non-adjacent
+    diagonal canonically as `lo, hi : Fin sides` with `lo.val + 2 <= hi.val` and
+    `hi.val + 1 < lo.val + sides`; `ChordsCross` expresses strict cyclic alternation of endpoints;
+    `IsEar` characterizes ear chords by cyclic distance 2 (`chord.hi.val = chord.lo.val + 2 \/
+    chord.lo.val + sides = chord.hi.val + 2`); `Triangulation sides` is the subtype of
+    `(sides - 3)`-element pairwise non-crossing chord finsets (cardinality `catalan (sides - 2)`
+    for `sides >= 2`, proved in `EarIntersectingTriangulations/Polygon.lean`); `IsEarStar ear fam`
+    asserts `forall tri, tri in fam <-> ear in tri.val`; and `KalaiMeagher.Intersecting F` asserts
+    that every two distinct triangulations `A, B in F` share at least one internal chord `d`.
+    Both headline theorems state the Catalan bound directly via Mathlib's `catalan (n - 3)`
+    (equal to `T_{n - 1} = C_{n - 3}` for `4 <= n`, with no natural-number subtraction underflow).
+    For `n = 4` (a square), both diagonals `(0, 2)` and `(1, 3)` satisfy `IsEar`, each triangulation
+    has `1` chord, and each ear-star is a singleton of size `catalan 1 = 1`.
+review:
+  status: agent-reviewed
+  reviewers:
+    - "Independent Lean 4.35.0 build, axiom, and Palomar Comparator verification"
+    - "Cross-vendor Palomar editorial review (editorial_review.py)"
+  notes: >-
+    No independent human mathematical peer review has been performed yet; Toru Tanaka independently
+    verified the Lean build and axioms and maintains this standalone package. Palomar Comparator
+    checks both headline theorems listed in comparator.json; Lean 4.35.0 checks all supporting
+    modules with standard axioms only and zero native_decide.
+alignment:
+  namespace: KalaiMeagher
+  statements:
+    - source: "Kalai–Meagher conjecture upper bound |F| <= C_{n-3} = T_{n-1} for all n >= 4"
+      lean: "KalaiMeagher.intersecting_card_le"
+      module: Challenge
+      status: proved
+      note: >-
+        Establishes `F.card <= catalan (n - 3)` for every convex `n`-gon with `4 <= n` and every
+        intersecting family `F : Finset (Triangulation n)`.
+    - source: "Full ear-star uniqueness characterization for maximum intersecting families (n >= 4)"
+      lean: "KalaiMeagher.intersecting_card_eq_iff"
+      module: Challenge
+      status: proved
+      note: >-
+        Establishes `F.card = catalan (n - 3) <-> exists e, IsEar e /\ IsEarStar e F` for every
+        convex `n`-gon with `4 <= n` and every intersecting family `F : Finset (Triangulation n)`.
+acknowledgements: "Mathlib and the Lean 4 toolchain (Lean, Lake, Comparator)."
