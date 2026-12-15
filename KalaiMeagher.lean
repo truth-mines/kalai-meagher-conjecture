@@ -9,10 +9,10 @@ public import Mathlib.Algebra.Order.Ring.Abs
 
 /-!
 # Two adjacent ears and intersecting triangulations
-Formalization of the 13 December 2026 draft. The last two theorems give the
-unrestricted bound and its equality case.
-For search, see §1 (counts), §3 (forcing), §4–7 (intervals), §2 (polygon), and Main.
-All path positions use the paper's one-based indexing. All sums of weights are in ℤ.
+Unconditional proof of the Kalai–Meagher conjecture for all `n ≥ 4`. The last two theorems
+give the unrestricted bound and its equality case.
+Sections cover counts, forcing, interval bounds, polygon reductions, and the main theorem.
+All path positions use one-based indexing, and all sums of weights are in `ℤ`.
 -/
 
 set_option autoImplicit false
@@ -7279,14 +7279,14 @@ theorem kalai_meagher_of_profiles (hn : 4 ≤ n) {F : Family n} (hF : Intersecti
   · exact h
   exact (fullStar_card hn (hsharp F hmeet (by omega))).le
 
-/-- Draft Theorem 1.3, upper bound for arbitrary shared diagonals. -/
+/-- Kalai–Meagher conjecture, upper bound for arbitrary shared diagonals. -/
 theorem intersecting_card_le (hn : 4 ≤ n) {F : Finset (Triangulation n)}
     (hF : Intersecting F) : F.card ≤ catalan (n - 3) := by
   rcases le_total F.card (catalan (n-3)) with h | h
   · exact h
   · exact (fullStar_card hn (large_intersecting hn hF h)).le
 
-/-- Draft Theorem 1.3, uniqueness of the full star of an ear. -/
+/-- Kalai–Meagher conjecture, uniqueness of the full ear-star. -/
 theorem intersecting_card_eq_iff (hn : 4 ≤ n) {F : Finset (Triangulation n)}
     (hF : Intersecting F) :
     F.card = catalan (n - 3) ↔ ∃ e : Chord n, IsEar e ∧ IsEarStar e F :=

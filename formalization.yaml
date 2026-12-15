@@ -39,7 +39,9 @@ sources:
     relationship: other
     note: >-
       Original Lean 4.35.0 proof contributed under the MIT license by an anonymous external
-      contributor, building on the ear-intersecting base case PALOMAR-2026-12-06-000008
+      contributor (accompanied by an unpublished internal working draft dated 2026-12-13 prepared
+      by the same contributor alongside this Lean development, with no prior public release),
+      building on the ear-intersecting base case PALOMAR-2026-12-06-000008
       (truth-mines/ear-intersecting-triangulations, authored by Toru Tanaka). Establishes the
       exact upper bound |F| <= catalan (n - 3) and full ear-star equality characterization for
       every intersecting family of triangulations of a convex n-gon with n >= 4. Prior-art checks
