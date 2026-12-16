@@ -110,15 +110,15 @@ fidelity:
     For `n = 4` (a square), both diagonals `(0, 2)` and `(1, 3)` satisfy `IsEar`, each triangulation
     has `1` chord, and each ear-star is a singleton of size `catalan 1 = 1`.
 review:
-  status: agent-reviewed
+  status: author-verified
   reviewers:
-    - "Independent Lean 4.35.0 build, axiom, and Palomar Comparator verification"
-    - "Cross-vendor Palomar editorial review (editorial_review.py)"
+    - "Toru Tanaka (Lean 4.35.0 build, axiom, Palomar Comparator, and metadata verification)"
   notes: >-
-    No independent human mathematical peer review has been performed yet; Toru Tanaka independently
-    verified the Lean build and axioms and maintains this standalone package. Palomar Comparator
-    checks both headline theorems listed in comparator.json; Lean 4.35.0 checks all supporting
-    modules with standard axioms only and zero native_decide.
+    No independent human mathematical peer review has been performed yet. Toru Tanaka
+    independently verified the Lean 4.35.0 build, standard-axiom checks (propext,
+    Classical.choice, Quot.sound; zero sorry outside Challenge.lean and zero native_decide),
+    Palomar Comparator verification of both headline theorems in comparator.json, and
+    formalization.yaml metadata accuracy, and maintains this standalone package.
 alignment:
   namespace: KalaiMeagher
   statements:
